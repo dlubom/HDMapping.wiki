@@ -6,4 +6,12 @@ The adapter is installed by the existing applications component and platform pac
 
 Developer checks: enable `HDMAPPING_MCP_QUALITY=ON`, build `mcp-check` and `mcp-check-controls`; Linux amd64 additionally enables `HDMAPPING_MCP_RACE=ON` and runs `mcp-race`. These developer checks require Python 3 and, for race tests, cgo plus a C compiler. Only native single-architecture builds are currently supported.
 
-This page documents MCP development in the [dlubom/HDMapping fork](https://github.com/dlubom/HDMapping/tree/mcp/p01). See the [P01 acceptance report](https://github.com/dlubom/HDMapping/blob/mcp/p01/plans/mcp/results/P01.md) for verified checks and open platform requirements.
+After a full build with `BUILD_TESTING=ON`, check installation and relocation with:
+
+```sh
+python3 scripts/check_mcp_install.py --build-dir build --config Release --mcp ON
+```
+
+Use `--mcp OFF` for a fresh OFF build. Existing platform CI runs both variants on MCP development branches and checks their installed and packaged contents. The check moves the product into a path with spaces and Polish characters; the MCP subprocess runs with an empty PATH. This is an MCP packaging check, not qualification of every GUI application or Windows 11.
+
+This page documents MCP development in the [dlubom/HDMapping fork](https://github.com/dlubom/HDMapping/tree/mcp/development). See the [P01 acceptance report](https://github.com/dlubom/HDMapping/blob/mcp/development/plans/mcp/results/P01.md) for verified checks and open platform requirements.
